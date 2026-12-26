@@ -69,6 +69,8 @@
     padding:16px; font-size:17px; font-weight:700; font-family:inherit; cursor:pointer; transition:opacity .2s;
   }
   button:disabled{ opacity:.5; cursor:default; }
+  .mailbtn{ display:inline-block; background:var(--spruce); color:#FBFBF8; text-decoration:none;
+            border-radius:15px; padding:16px 40px; font-size:17px; font-weight:700; margin-top:6px; }
   #status{ font-size:15px; font-weight:600; min-height:22px; padding-top:4px; }
   #status.ok{ color:var(--spruce-lit); }
   #status.err{ color:#B4542F; }
@@ -163,18 +165,8 @@
 
   <section id="contact">
     <h2>צור קשר</h2>
-    <p class="muted">יש שאלה, בעיה או רעיון? כתבו לנו ונחזור אליכם.</p>
-    <form id="contact-form">
-      <input type="hidden" name="app_name" value="קלורי">
-      <div><label for="name">שם</label></div>
-      <input type="text" id="name" name="user_name" required placeholder="השם שלך">
-      <div><label for="email">אימייל</label></div>
-      <input type="email" id="email" name="user_email" required placeholder="your@email.com">
-      <div><label for="message">הודעה</label></div>
-      <textarea id="message" name="message" rows="5" required placeholder="כתבו כאן..."></textarea>
-      <button type="submit" id="send-btn">שליחה</button>
-      <div id="status"></div>
-    </form>
+    <p class="muted">יש שאלה, בעיה או רעיון? נשמח לשמוע. לחצו על הכפתור כדי לשלוח לנו מייל, ונחזור אליכם בהקדם.</p>
+    <a class="mailbtn" href="mailto:shcloudx@icloud.com?subject=פנייה בנוגע לאפליקציית קלורי">שליחת מייל</a>
   </section>
   <div class="rule"></div>
 
@@ -185,45 +177,8 @@
 
 </div>
 
-<!-- EmailJS: contact form delivery -->
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
-
-  // ─── EmailJS setup — replace the 3 placeholders with your own values ───
-  //   PUBLIC KEY : EmailJS dashboard → Account → General → "Public Key"
-  //   SERVICE ID : Email Services → your service → "Service ID"
-  //   TEMPLATE ID: Email Templates → your template → "Template ID"
-  const EMAILJS_PUBLIC_KEY = "yyc39Z-b4zIIccN4y";
-  const EMAILJS_SERVICE_ID = "service_rb21uta";
-  const EMAILJS_TEMPLATE_ID = "template_tlkalxd";
-  // Your EmailJS template should reference: {{user_name}}, {{user_email}}, {{message}}
-
-  emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
-
-  const form = document.getElementById('contact-form');
-  const btn = document.getElementById('send-btn');
-  const status = document.getElementById('status');
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    btn.disabled = true;
-    status.className = '';
-    status.textContent = 'שולח...';
-
-    emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, form)
-      .then(function () {
-        status.className = 'ok';
-        status.textContent = 'ההודעה נשלחה, תודה! נחזור אליך בהקדם.';
-        form.reset();
-        btn.disabled = false;
-      }, function (error) {
-        status.className = 'err';
-        status.textContent = 'שליחת ההודעה נכשלה. נסו שוב או כתבו לנו ישירות למייל.';
-        btn.disabled = false;
-        console.error('EmailJS error:', error);
-      });
-  });
 </script>
 </body>
 </html>
