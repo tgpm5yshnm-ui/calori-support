@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>קלורי — תמיכה ומדיניות פרטיות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBFBF8; --surface:#F1EFE8; --ink:#171512; --muted:#8A8378;
+    --hairline:#E4E1D7; --spruce:#0F5132; --spruce-lit:#1C7A4A;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --paper:#141210; --surface:#201C17; --ink:#F3EFE7; --muted:#9A9286;
+           --hairline:#2F2B25; --spruce:#2FAE6A; --spruce-lit:#3FBE7F; }
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+    line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{ max-width:720px; margin:0 auto; padding:0 24px; }
+
+  header{ padding:60px 0 36px; }
+  .brand{ font-family:"Frank Ruhl Libre",serif; font-weight:900; font-size:42px; letter-spacing:.5px; }
+  .tagline{ color:var(--muted); font-size:17px; margin-top:6px; }
+  nav{ margin-top:22px; display:flex; gap:10px; flex-wrap:wrap; }
+  nav a{ font-size:14px; font-weight:600; color:var(--spruce-lit); text-decoration:none;
+         border:1px solid var(--hairline); border-radius:999px; padding:7px 15px; }
+  .rule{ height:1px; background:var(--hairline); margin:0; }
+
+  section{ padding:44px 0; }
+  h2{ font-family:"Frank Ruhl Libre",serif; font-weight:700; font-size:26px; margin-bottom:18px; }
+  h3{ font-size:17px; font-weight:700; margin:0 0 4px; }
+  p{ margin-bottom:14px; }
+  .muted{ color:var(--muted); }
+  .updated{ color:var(--muted); font-size:14px; margin-bottom:20px; }
+
+  .steps{ display:grid; gap:22px; }
+  .step{ display:flex; gap:16px; align-items:flex-start; }
+  .num{ font-family:"Frank Ruhl Libre",serif; font-weight:700; font-size:22px; color:var(--spruce); min-width:34px; }
+
+  .faq-item{ padding:18px 0; border-bottom:1px solid var(--hairline); }
+  .faq-item:first-child{ border-top:1px solid var(--hairline); }
+
+  /* privacy policy */
+  .pp h3{ font-family:"Frank Ruhl Libre",serif; font-size:19px; margin:26px 0 8px; }
+  .pp p, .pp li{ color:var(--ink); font-size:15.5px; }
+  .pp ul{ padding-inline-start:20px; margin-bottom:14px; }
+  .pp li{ margin-bottom:8px; }
+  .pp a{ color:var(--spruce-lit); font-weight:600; text-decoration:none; }
+  .callout{ background:var(--surface); border:1px solid var(--hairline); border-radius:14px;
+            padding:16px 18px; font-size:15px; margin:10px 0 4px; }
+
+  form{ display:grid; gap:14px; margin-top:8px; }
+  label{ font-size:14px; font-weight:600; color:var(--muted); margin-bottom:-6px; }
+  input,textarea{
+    width:100%; background:var(--surface); border:1px solid var(--hairline);
+    border-radius:13px; padding:14px 16px; font-size:16px; color:var(--ink);
+    font-family:inherit; resize:vertical;
+  }
+  input:focus,textarea:focus{ outline:none; border-color:var(--spruce); }
+  button{
+    background:var(--spruce); color:#FBFBF8; border:none; border-radius:15px;
+    padding:16px; font-size:17px; font-weight:700; font-family:inherit; cursor:pointer; transition:opacity .2s;
+  }
+  button:disabled{ opacity:.5; cursor:default; }
+  #status{ font-size:15px; font-weight:600; min-height:22px; padding-top:4px; }
+  #status.ok{ color:var(--spruce-lit); }
+  #status.err{ color:#B4542F; }
+
+  footer{ padding:40px 0 64px; color:var(--muted); font-size:14px; }
+  footer a{ color:var(--spruce-lit); text-decoration:none; font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">קָלוֹרִי</div>
+    <div class="tagline">ספירת קלוריות מתמונה · תמיכה ופרטיות</div>
+    <nav>
+      <a href="#support">תמיכה</a>
+      <a href="#faq">שאלות נפוצות</a>
+      <a href="#privacy">מדיניות פרטיות</a>
+      <a href="#contact">צור קשר</a>
+    </nav>
+  </header>
+  <div class="rule"></div>
+
+  <section id="support">
+    <h2>ברוכים הבאים</h2>
+    <p>קלורי עוזרת לך לעקוב אחרי מה שאתה אוכל — מצלמים את המנה, והאפליקציה מזהה אותה ומחשבת קלוריות וערכים תזונתיים. הדף הזה נועד לעזור, לרכז שאלות נפוצות, ולאפשר לך ליצור איתנו קשר.</p>
+    <div class="steps" style="margin-top:22px;">
+      <div class="step"><div class="num">1</div><div><h3>מצלמים את המנה</h3><p class="muted">צילום מהיר, בחירת תמונה מהגלריה, סריקת ברקוד או תיאור במילים.</p></div></div>
+      <div class="step"><div class="num">2</div><div><h3>מקבלים ניתוח</h3><p class="muted">זיהוי המנה, הערכת גודל מנה, קלוריות, מאקרו ופירוט רכיבים.</p></div></div>
+      <div class="step"><div class="num">3</div><div><h3>עוקבים ביומן</h3><p class="muted">הוספה ליומן, תיקון גודל מנה, הוספת תוספות וצפייה בהיסטוריה.</p></div></div>
+    </div>
+  </section>
+  <div class="rule"></div>
+
+  <section id="faq">
+    <h2>שאלות נפוצות</h2>
+    <div class="faq-item"><h3>האם האפליקציה חינמית?</h3><p class="muted">כן, אפשר להתחיל להשתמש בחינם.</p></div>
+    <div class="faq-item"><h3>עד כמה המספרים מדויקים?</h3><p class="muted">הקלוריות והערכים הם הערכה המבוססת על זיהוי תמונה ומאגרי תזונה. הם נועדו לעזור לעקוב ולקבל תמונה כללית, ואינם מידע רפואי. תמיד אפשר לתקן את גודל המנה.</p></div>
+    <div class="faq-item"><h3>האם צריך חיבור לאינטרנט?</h3><p class="muted">כן, ניתוח מנה דורש אינטרנט. צפייה ביומן ובהיסטוריה עובדת גם ללא חיבור.</p></div>
+    <div class="faq-item"><h3>איפה המידע שלי נשמר?</h3><p class="muted">הארוחות נשמרות במכשירך ומסתנכרנות ל-iCloud הפרטי שלך. איננו ניגשים למידע זה — ראו מדיניות הפרטיות למטה.</p></div>
+    <div class="faq-item"><h3>איך מוחקים נתונים?</h3><p class="muted">אפשר למחוק כל ארוחה באפליקציה. מחיקת האפליקציה מוחקת את הנתונים מהמכשיר; נתוני iCloud מנוהלים דרך הגדרות ה-iCloud שלך.</p></div>
+  </section>
+  <div class="rule"></div>
+
+  <section id="privacy" class="pp">
+    <h2>מדיניות פרטיות</h2>
+    <p class="updated">עודכן לאחרונה: 26 בדצמבר 2026</p>
+    <p>אנו מכבדים את פרטיותך. מדיניות זו מסבירה איזה מידע אפליקציית קלורי ("האפליקציה", "אנחנו") אוספת ומעבדת, וכיצד. השימוש באפליקציה מהווה הסכמה למדיניות זו.</p>
+
+    <h3>1. מידע שאנו אוספים ומעבדים</h3>
+    <ul>
+      <li><strong>תמונות מזון:</strong> כשאתה מצלם או בוחר תמונה לניתוח, היא נשלחת באופן מאובטח לשרת שלנו (Cloudflare Workers) ומשם לשירות הבינה המלאכותית של Google ‏(Gemini) לצורך זיהוי וחישוב ערכים. התמונה משמשת לניתוח החד-פעמי בלבד ואינה נשמרת בשרתים שלנו.</li>
+      <li><strong>תיאור טקסט וברקוד:</strong> טקסט חופשי שאתה מזין נשלח לניתוח כמו תמונה. מספר ברקוד נשלח למאגר המזון הציבורי Open Food Facts; שם המנה עשוי להישלח למאגר USDA FoodData Central לאימות ערכים.</li>
+      <li><strong>נתוני ארוחות:</strong> שם המנה, הערכים התזונתיים ותמונה ממוזערת נשמרים <strong>מקומית במכשירך</strong> (באמצעות SwiftData) ומסתנכרנים אל חשבון ה-iCloud הפרטי שלך. אין לנו גישה למידע זה.</li>
+      <li><strong>טופס יצירת קשר:</strong> אם תפנה אלינו דרך הטופס בדף זה, השם, כתובת האימייל וההודעה שתכתוב יישלחו אלינו באמצעות שירות EmailJS כדי שנוכל להשיב לך.</li>
+    </ul>
+
+    <h3>2. הרשאות</h3>
+    <p>האפליקציה מבקשת גישה ל<strong>מצלמה</strong> לצורך צילום מנות בלבד. בחירת תמונה מהגלריה מתבצעת דרך בורר התמונות של Apple ואינה מעניקה לאפליקציה גישה לספריית התמונות שלך.</p>
+
+    <h3>3. שירותי צד שלישי</h3>
+    <p>כדי לספק את הניתוח, האפליקציה נעזרת בשירותים הבאים, שלכל אחד מהם מדיניות פרטיות משלו:</p>
+    <ul>
+      <li><a href="https://cloud.google.com/terms/cloud-privacy-notice" target="_blank" rel="noopener">Google (Gemini AI)</a> — ניתוח התמונה/הטקסט.</li>
+      <li><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare</a> — שרת הביניים המאובטח.</li>
+      <li><a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener">USDA FoodData Central</a> — מאגר ערכים תזונתיים.</li>
+      <li><a href="https://world.openfoodfacts.org/privacy" target="_blank" rel="noopener">Open Food Facts</a> — מאגר מוצרים לפי ברקוד.</li>
+      <li><a href="https://www.emailjs.com/legal/privacy-policy/" target="_blank" rel="noopener">EmailJS</a> — משלוח הודעות מטופס יצירת הקשר.</li>
+    </ul>
+
+    <h3>4. ללא חשבון</h3>
+    <p>האפליקציה אינה דורשת הרשמה או יצירת חשבון, ואיננו אוספים שם משתמש, סיסמה או מזהים אישיים.</p>
+
+    <h3>5. שמירה ומחיקה של מידע</h3>
+    <p>נתוני הארוחות נשמרים במכשירך וב-iCloud הפרטי שלך. אפשר למחוק כל ארוחה בתוך האפליקציה. מחיקת האפליקציה מוחקת את הנתונים מהמכשיר, ונתוני ה-iCloud מנוהלים דרך הגדרות ה-iCloud שלך.</p>
+
+    <h3>6. אבטחה</h3>
+    <p>כל התקשורת מתבצעת בחיבור מוצפן (HTTPS). מפתחות הגישה לשירותי הניתוח נשמרים בשרת שלנו ואינם נחשפים במכשיר.</p>
+
+    <h3>7. ילדים</h3>
+    <p>האפליקציה אינה מיועדת לילדים מתחת לגיל 13, ואיננו אוספים ביודעין מידע מילדים.</p>
+
+    <div class="callout"><strong>כתב ויתור בריאותי:</strong> הקלוריות והערכים התזונתיים הם הערכה בלבד ואינם מהווים ייעוץ רפואי, תזונתי או אבחנה. אין להסתמך עליהם לקבלת החלטות רפואיות. לייעוץ אישי יש לפנות לרופא או לדיאטן מוסמך.</div>
+
+    <h3 style="margin-top:22px;">8. שינויים במדיניות</h3>
+    <p>אנו עשויים לעדכן מדיניות זו מעת לעת. עדכונים יפורסמו בדף זה עם תאריך עדכון חדש.</p>
+
+    <h3>9. יצירת קשר</h3>
+    <p>לכל שאלה בנושא פרטיות אפשר לפנות אלינו דרך <a href="#contact">טופס יצירת הקשר</a> בתחתית הדף.</p>
+  </section>
+  <div class="rule"></div>
+
+  <section id="contact">
+    <h2>צור קשר</h2>
+    <p class="muted">יש שאלה, בעיה או רעיון? כתבו לנו ונחזור אליכם.</p>
+    <form id="contact-form">
+      <input type="hidden" name="app_name" value="קלורי">
+      <div><label for="name">שם</label></div>
+      <input type="text" id="name" name="user_name" required placeholder="השם שלך">
+      <div><label for="email">אימייל</label></div>
+      <input type="email" id="email" name="user_email" required placeholder="your@email.com">
+      <div><label for="message">הודעה</label></div>
+      <textarea id="message" name="message" rows="5" required placeholder="כתבו כאן..."></textarea>
+      <button type="submit" id="send-btn">שליחה</button>
+      <div id="status"></div>
+    </form>
+  </section>
+  <div class="rule"></div>
+
+  <footer>
+    <a href="#contact">צור קשר</a> · <a href="#privacy">מדיניות פרטיות</a><br>
+    <span style="opacity:.7">© <span id="year"></span> קלורי · כל הזכויות שמורות</span>
+  </footer>
+
+</div>
+
+<!-- EmailJS: contact form delivery -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ─── EmailJS setup — replace the 3 placeholders with your own values ───
+  //   PUBLIC KEY : EmailJS dashboard → Account → General → "Public Key"
+  //   SERVICE ID : Email Services → your service → "Service ID"
+  //   TEMPLATE ID: Email Templates → your template → "Template ID"
+  const EMAILJS_PUBLIC_KEY = "yyc39Z-b4zIIccN4y";
+  const EMAILJS_SERVICE_ID = "service_rb21uta";
+  const EMAILJS_TEMPLATE_ID = "template_tlkalxd";
+  // Your EmailJS template should reference: {{user_name}}, {{user_email}}, {{message}}
+
+  emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+
+  const form = document.getElementById('contact-form');
+  const btn = document.getElementById('send-btn');
+  const status = document.getElementById('status');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    btn.disabled = true;
+    status.className = '';
+    status.textContent = 'שולח...';
+
+    emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, form)
+      .then(function () {
+        status.className = 'ok';
+        status.textContent = 'ההודעה נשלחה, תודה! נחזור אליך בהקדם.';
+        form.reset();
+        btn.disabled = false;
+      }, function (error) {
+        status.className = 'err';
+        status.textContent = 'שליחת ההודעה נכשלה. נסו שוב או כתבו לנו ישירות למייל.';
+        btn.disabled = false;
+        console.error('EmailJS error:', error);
+      });
+  });
+</script>
+</body>
+</html>
