@@ -69,8 +69,6 @@
     padding:16px; font-size:17px; font-weight:700; font-family:inherit; cursor:pointer; transition:opacity .2s;
   }
   button:disabled{ opacity:.5; cursor:default; }
-  .mailbtn{ display:inline-block; background:var(--spruce); color:#FBFBF8; text-decoration:none;
-            border-radius:15px; padding:16px 40px; font-size:17px; font-weight:700; margin-top:6px; }
   #status{ font-size:15px; font-weight:600; min-height:22px; padding-top:4px; }
   #status.ok{ color:var(--spruce-lit); }
   #status.err{ color:#B4542F; }
@@ -165,8 +163,21 @@
 
   <section id="contact">
     <h2>צור קשר</h2>
-    <p class="muted">יש שאלה, בעיה או רעיון? נשמח לשמוע. לחצו על הכפתור כדי לשלוח לנו מייל, ונחזור אליכם בהקדם.</p>
-    <a class="mailbtn" href="mailto:shcloudx@icloud.com?subject=פנייה בנוגע לאפליקציית קלורי">שליחת מייל</a>
+    <p class="muted">יש שאלה, בעיה או רעיון? כתבו לנו ונחזור אליכם.</p>
+    <form id="contact-form">
+      <input type="hidden" name="access_key" value="1cf36dd6-c346-4f1d-9bf8-b87cf13d8bbf">
+      <input type="hidden" name="subject" value="פנייה חדשה מאפליקציית קלורי">
+      <input type="hidden" name="from_name" value="קלורי — טופס תמיכה">
+      <input type="checkbox" name="botcheck" style="display:none !important" tabindex="-1" autocomplete="off">
+      <div><label for="name">שם</label></div>
+      <input type="text" id="name" name="name" required placeholder="השם שלך">
+      <div><label for="email">אימייל</label></div>
+      <input type="email" id="email" name="email" required placeholder="your@email.com">
+      <div><label for="message">הודעה</label></div>
+      <textarea id="message" name="message" rows="5" required placeholder="כתבו כאן..."></textarea>
+      <button type="submit" id="send-btn">שליחה</button>
+      <div id="status"></div>
+    </form>
   </section>
   <div class="rule"></div>
 
@@ -179,6 +190,37 @@
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Web3Forms — sends submissions to your inbox (access key is public & safe here).
+  const form = document.getElementById('contact-form');
+  const btn = document.getElementById('send-btn');
+  const status = document.getElementById('status');
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    btn.disabled = true;
+    status.className = '';
+    status.textContent = 'שולח...';
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: new FormData(form)
+      });
+      const data = await res.json();
+      if (data.success) {
+        status.className = 'ok';
+        status.textContent = 'ההודעה נשלחה, תודה! נחזור אליך בהקדם.';
+        form.reset();
+      } else {
+        status.className = 'err';
+        status.textContent = 'שליחת ההודעה נכשלה. נסו שוב מאוחר יותר.';
+      }
+    } catch (err) {
+      status.className = 'err';
+      status.textContent = 'שגיאת רשת. בדקו את החיבור ונסו שוב.';
+    }
+    btn.disabled = false;
+  });
 </script>
 </body>
 </html>
